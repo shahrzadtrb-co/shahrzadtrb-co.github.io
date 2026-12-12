@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahrzad Torabi | Python, Data and Backend</title>
+<meta name="description" content="Shahrzad Torabi, M.Sc. Computer Science student at the University of Passau. Python, data pipelines and backend work, with an interest in energy.">
+<meta property="og:title" content="Shahrzad Torabi | Python, Data and Backend">
+<meta property="og:description" content="M.Sc. Computer Science student at the University of Passau. Projects, thesis, CV and contact.">
+<style>
+  :root {
+    --bg: #f7f8f6;
+    --surface: #ffffff;
+    --text: #1d2321;
+    --muted: #5b6662;
+    --line: #dfe4e1;
+    --accent: #1f7a5a;
+    --accent-soft: #e3f1ea;
+    --chip: #eef1ef;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
+  }
+  [data-theme="dark"] {
+    --bg: #121615;
+    --surface: #1a201e;
+    --text: #e6ebe8;
+    --muted: #9aa6a1;
+    --line: #2b3431;
+    --accent: #5cc79c;
+    --accent-soft: #1f3a2f;
+    --chip: #232b28;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background .2s, color .2s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.nav .wrap { display: flex; align-items: center; gap: 16px; height: 56px; }
+  .brand { font-weight: 700; color: var(--text); margin-right: auto; }
+  nav a { color: var(--muted); font-size: .95rem; margin-left: 14px; }
+  nav a.active, nav a:hover { color: var(--accent); text-decoration: none; }
+  .icon-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: .9rem;
+  }
+  @media (max-width: 640px) { nav a.hide-sm { display: none; } nav a { margin-left: 10px; } .brand { font-size: .95rem; } }
+  nav { display: flex; }
+  @media (max-width: 420px) { .brand { display: none; } nav { margin-right: auto; } nav a:first-child { margin-left: 0; } }
+  .brand, nav a { white-space: nowrap; }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 6px; line-height: 1.15; }
+  .hero .role { font-size: 1.15rem; color: var(--muted); margin: 0 0 20px; }
+  .hero p.lead { font-size: 1.08rem; max-width: 680px; margin: 0 0 24px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600;
+    border: 1px solid var(--accent); font-size: .95rem;
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  [data-theme="dark"] .btn.primary { color: #0e1412; }
+  .btn.ghost { color: var(--accent); background: transparent; }
+  .btn:hover { text-decoration: none; opacity: .9; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.4rem; margin: 0 0 18px; }
+  h3 { font-size: 1.08rem; margin: 0; }
+  .muted { color: var(--muted); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .card .top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .card .when { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .card p { margin: 10px 0 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag { background: var(--chip); color: var(--muted); border-radius: 999px; padding: 2px 10px; font-size: .8rem; }
+
+  .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 600; border-radius: 999px; padding: 2px 10px; margin-left: 6px; vertical-align: middle; }
+
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .92rem; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; }
+  details[open] summary::before { content: "− "; }
+  details ul { margin: 10px 0 0; padding-left: 20px; }
+  details li { margin-bottom: 6px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .filter {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: .9rem;
+  }
+  .filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  [data-theme="dark"] .filter[aria-pressed="true"] { color: #0e1412; }
+  .project.hidden { display: none; }
+  .links { margin-top: 12px; font-size: .92rem; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid2 .card { margin-bottom: 0; }
+  .grid2 ul { margin: 8px 0 0; padding-left: 18px; }
+
+  .interest { border-left: 3px solid var(--accent); padding-left: 16px; }
+  .interest p { margin: 0 0 10px; }
+
+  .contact-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .toast { margin-left: 6px; color: var(--accent); font-size: .9rem; opacity: 0; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Shahrzad Torabi</a>
+    <nav aria-label="Sections">
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#thesis">Thesis</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode">Dark</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Shahrzad Torabi</h1>
+      <p class="role">Python, data and backend · M.Sc. Computer Science, University of Passau</p>
+      <p class="lead">
+        I'm a master's student in Computer Science in Passau, working mainly in Python.
+        Before my studies in Germany I worked for two years as a software developer,
+        building REST API integrations and MySQL databases for a web platform.
+        I'm looking for a working student role or internship in Python backend,
+        data engineering or applied AI.
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <a class="btn ghost" href="#projects">See projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>What I'm interested in</h2>
+      <div class="interest">
+        <p>
+          I'm interested in using data and AI to make industries like energy run more efficiently,
+          and in taking repetitive work off people so they can spend their time on the parts that need them.
+        </p>
+        <p>
+          My master's thesis got me into measuring the energy cost of software, and I'd like to keep
+          working close to the energy sector. If you're an engineer working in energy, I'd be glad to
+          connect and hear about the real problems you deal with day to day.
+        </p>
+      </div>
+    </section>
+
+    <section id="thesis">
+      <h2>Master's thesis <span class="badge">in progress, until May 2027</span></h2>
+      <div class="card">
+        <div class="top">
+          <h3>Energy measurement of software on a Raspberry Pi 5</h3>
+          <span class="when">University of Passau</span>
+        </div>
+        <p>
+          I'm building a setup that runs user actions in a self-hosted web application again and again,
+          automatically, and records an energy estimate for each action. It runs as three Docker containers
+          on a Raspberry Pi 5: the application itself, a small FastAPI service I wrote, and a Python runner
+          that drives the browser with Playwright and records a CodeCarbon estimate per action.
+        </p>
+        <details>
+          <summary>Challenges I worked through</summary>
+          <ul>
+            <li><strong>Energy leaking between runs.</strong> About 6 to 8 J from one run kept showing up in the next.
+              I found it by grouping runs by the run before them. The last save arrived after the run had ended,
+              so I made the runner wait until the server confirms the session is closed.</li>
+            <li><strong>An energy probe that was always empty.</strong> A Python module was loaded under two names,
+              so there were two copies of its state. I fixed it and added a test so it can't come back.</li>
+            <li><strong>Trusting the data.</strong> Versioned, append-only CSV files where writers refuse a
+              different column layout, missing values stored as empty instead of 0, and every saved file
+              checked against the expected result before a run counts.</li>
+            <li><strong>Unattended runs.</strong> A batch runner with health checks, retries, a crash guard and
+              per-batch logs, so long experiments can run overnight.</li>
+            <li><strong>Testing.</strong> About 200 pytest tests that run without Docker or a browser. Every bug fix gets a regression test.</li>
+            <li><strong>Process mining.</strong> Each action is written to an event log with its energy estimate,
+              which I export for analysis in Disco.</li>
+          </ul>
+        </details>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Docker Compose</span><span class="tag">FastAPI</span>
+          <span class="tag">Playwright</span><span class="tag">pytest</span><span class="tag">CodeCarbon</span>
+          <span class="tag">Linux (ARM64)</span><span class="tag">Process mining</span>
+        </div>
+        <p class="links muted">The code stays private until the thesis is finished.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="python" aria-pressed="false">Python</button>
+        <button class="filter" type="button" data-filter="ml" aria-pressed="false">Machine learning</button>
+        <button class="filter" type="button" data-filter="data" aria-pressed="false">Data</button>
+        <button class="filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+      </div>
+
+      <article class="card project" data-tags="python ml data">
+        <div class="top">
+          <h3>Privacy-Preserving EEG Classification with Fuzzy Unlearning</h3>
+          <span class="when">Dec 2025 · Seminar project</span>
+        </div>
+        <p>
+          Can a model "forget" one person when they ask for their data to be deleted (the GDPR right to erasure)?
+          I built a Python pipeline on EEG recordings of 36 people and compared exact retraining with a fuzzy unlearning approach.
+        </p>
+        <details>
+          <summary>What I did</summary>
+          <ul>
+            <li>Built statistical and band-power features (Welch PSD) from 2-second windows of 19-channel EEG data.</li>
+            <li>Split each recording by time (first 80% for training, last 20% for testing) so near-identical windows can't leak across the split.</li>
+            <li>Trained a Random Forest (scikit-learn) that identifies people with 0.90 accuracy on the held-out later segments.</li>
+            <li>After unlearning, the removed person was recognised in none of their 5 held-out windows (5 of 5 before), while accuracy for everyone else stayed at 0.88 to 0.90.</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">pandas</span></div>
+        <div class="links"><a href="https://github.com/shahrzadtrb-co/eeg-fuzzy-unlearning" target="_blank" rel="noopener">Code on GitHub →</a></div>
+      </article>
+
+      <article class="card project" data-tags="python ml">
+        <div class="top">
+          <h3>Privacy and Utility Trade-off in LLM Code Completion</h3>
+          <span class="when">Nov 2025 · Course project</span>
+        </div>
+        <p>
+          If you hide sensitive details from a code model's prompt, how much worse do its completions get?
+          I generated CodeT5 completions for 20 HumanEval tasks in three prompt versions and scored all 60 for privacy and utility.
+        </p>
+        <details>
+          <summary>What I did</summary>
+          <ul>
+            <li>Built the pipeline with Hugging Face Transformers, scoring privacy with normalized Levenshtein distance and utility with character-level LCS F1.</li>
+            <li>Utility fell from 0.23 to 0.05 as privacy rose to 0.83.</li>
+            <li>Found that the obfuscation step also rewrote docstrings, rewrote it with Python's <code>tokenize</code> module and re-ran the evaluation, which raised low-obfuscation utility from 0.08 to 0.15.</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Hugging Face</span><span class="tag">CodeT5</span></div>
+        <div class="links"><a href="https://github.com/shahrzadtrb-co/Privacy-Preserving-Techniques-for-LLM-Code-Completion" target="_blank" rel="noopener">Code on GitHub →</a></div>
+      </article>
+
+      <article class="card project" data-tags="python data">
+        <div class="top">
+          <h3>Column Matching and a Mediated Schema for College Data</h3>
+          <span class="when">Summer 2025 · Team of four</span>
+        </div>
+        <p>
+          Three spreadsheets about colleges and universities used different column names and formats.
+          Our team built one shared (mediated) schema and a mapping from each source to it.
+        </p>
+        <details>
+          <summary>My part</summary>
+          <ul>
+            <li>Wrote the Python scripts that compare column names using edit distance, Jaro-Winkler and Word2Vec similarity.</li>
+            <li>Worked out the mediated schema and the column mapping with the team.</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Data integration</span><span class="tag">String similarity</span></div>
+      </article>
+
+      <article class="card project" data-tags="web data">
+        <div class="top">
+          <h3>Interactive Data Visualization Dashboard</h3>
+          <span class="when">Jun 2025 · Course project</span>
+        </div>
+        <p>
+          A D3.js dashboard with four linked views (sunburst, histogram, box plot and radar chart)
+          over a dataset of 1,000 students with 16 columns. I wrote the dashboard logic in JavaScript on top of the course starter files.
+        </p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">D3.js</span></div>
+        <div class="links"><a href="https://github.com/shahrzadtrb-co/dataVis_2024" target="_blank" rel="noopener">Code on GitHub →</a></div>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="card">
+        <div class="top">
+          <h3>Software Developer (Working Student) · Linux Academy, Esfahan, Iran</h3>
+          <span class="when">May 2020 – Aug 2022</span>
+        </div>
+        <ul>
+          <li>Developed authenticated REST API integrations for an e-commerce platform using Laravel/PHP, JavaScript and JSON.</li>
+          <li>Designed MySQL tables and created them with Laravel migrations.</li>
+          <li>Optimized MySQL queries and indexing, contributing to a 15% reduction in product catalog retrieval time.</li>
+          <li>Answered sales agents' and managers' questions about their data with SQL queries, and filled in missing CRM details in MySQL.</li>
+          <li>Built responsive Vue.js interfaces with Tailwind CSS and Bootstrap.</li>
+          <li>Deployed and maintained backend services on Linux, working in a Scrum team with Git and code reviews.</li>
+        </ul>
+      </div>
+
+      <h2 style="margin-top:32px">Education</h2>
+      <div class="card">
+        <div class="top">
+          <h3>M.Sc. Computer Science · University of Passau</h3>
+          <span class="when">Oct 2023 – present</span>
+        </div>
+        <p class="muted">Focus on data integration, IT security and software systems. Thesis in progress until May 2027.</p>
+      </div>
+      <div class="card">
+        <div class="top">
+          <h3>B.Sc. Software Engineering · Shahrekord University, Iran</h3>
+          <span class="when">Sep 2018 – Feb 2023</span>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:16px">
+        <div class="card">
+          <h3>Tools I've used</h3>
+          <ul>
+            <li><strong>Python:</strong> FastAPI, pytest, Playwright, scikit-learn, NumPy, pandas</li>
+            <li><strong>Data:</strong> SQL (MySQL), CSV pipelines, Spark SQL (course)</li>
+            <li><strong>Infrastructure:</strong> Docker, Docker Compose, Linux, Git</li>
+            <li><strong>Web:</strong> JavaScript, Vue.js, D3.js, PHP (Laravel)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <ul>
+            <li>English: fluent</li>
+            <li>German: good, improving every day</li>
+            <li>Persian: native</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>The best way to reach me is by email or on LinkedIn.</p>
+      <div class="contact-row">
+        <a class="btn primary" href="mailto:shahrzadtorabi00@gmail.com">Email me</a>
+        <button class="btn ghost" type="button" id="copyEmail">Copy email address</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/shahrzad-torabi" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/shahrzadtrb-co" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <span class="toast" id="toast" role="status" aria-live="polite">Copied</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Shahrzad Torabi · Passau, Germany</div>
+</footer>
+
+<script>
+  // Light and dark mode, remembered between visits
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  // Project filter
+  const filters = document.querySelectorAll('.filter');
+  const projects = document.querySelectorAll('.project');
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    filters.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    projects.forEach(p => {
+      const show = f === 'all' || p.dataset.tags.split(' ').includes(f);
+      p.classList.toggle('hidden', !show);
+    });
+  }));
+
+  // Copy email
+  const email = 'shahrzadtorabi00@gmail.com';
+  const toast = document.getElementById('toast');
+  document.getElementById('copyEmail').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(email); toast.textContent = 'Copied'; }
+    catch (e) { toast.textContent = email; }
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  });
+
+  // Highlight the current section in the menu
+  const links = document.querySelectorAll('nav a');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
